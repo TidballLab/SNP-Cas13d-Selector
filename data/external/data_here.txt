@@ -1,1 +1,18 @@
-test
+This folder contains code samples for accessing genome sequencing data.
+
+## 1. Download with Quilt3 (Recommended if available)
+
+import quilt3 as q3
+
+b = q3.Bucket("s3://allencell")
+
+b.ls("aics/wtc11_short_read_genome_sequence/")
+
+## 2. List/download files with AWS CLI
+
+Useful if you want to browse files in an S3 bucket or perform manual downloads.
+
+
+### Example: List files in a bucket
+```sh
+aws s3 ls "s3://allencell/aics/wtc11_short_read_genome_sequence/"
